@@ -18,6 +18,7 @@ can still open and save project files.
 | `index.html` | Sends `/` to the list of versions, <https://snap.berkeley.edu/versions> |
 | `dev/` | Sends `/dev/…` to <https://snap.berkeley.edu/versions/dev/> |
 | `previous/` | Sends `/previous/…` to the newest `vNN/` |
+| `v12/` | The current version is not kept here: sends `/v12/…` to <https://snap.berkeley.edu/snap/> |
 | `404.html` | Does the same for deeper paths, sends a version newer than any here to <https://snap.berkeley.edu/snap/>, and sends a missing PDF to <https://docs.snap.berkeley.edu/> |
 | `redirect.js` | The redirect rules used by all of the above |
 
@@ -47,9 +48,11 @@ loaded by the editor:
 
 `XX` is the major version that just stopped being current.
 
-1. Add the last `XX` release, from the GitHub release zip:
+1. Delete the `vXX/` folder, which until now only held two redirect
+   pages, and add the last `XX` release from the GitHub release zip:
 
    ```bash
+   rm -r vXX
    curl -L -o vXX.zip https://github.com/jmoenig/Snap/archive/refs/tags/vXX.Y.Z.zip
    unzip -q vXX.zip            # creates Snap-XX.Y.Z/
    mv Snap-XX.Y.Z vXX && rm vXX.zip
@@ -61,7 +64,14 @@ loaded by the editor:
 2. Set `NEWEST` in `redirect.js` to `XX`, and update the two `/vNN/`
    links in `previous/index.html` and `previous/snap.html`.
 
-3. Commit and push. GitHub rejects files over 100 MB.
+3. Make the redirect pages for the new current version, `YY`:
 
-4. Update snapCloud: see "After a new major version of Snap!" in its
+   ```bash
+   mkdir vYY && git show HEAD:vXX/index.html > vYY/index.html \
+       && git show HEAD:vXX/snap.html > vYY/snap.html
+   ```
+
+4. Commit and push. GitHub rejects files over 100 MB.
+
+5. Update snapCloud: see "After a new major version of Snap!" in its
    `docs/DEPLOYMENT.md`.
