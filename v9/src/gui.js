@@ -87,11 +87,11 @@ BlockVisibilityDialogMorph, ThreadManager, isString, SnapExtensions, snapEquals
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.gui = '2024-April-24';
+modules.gui = '2024-June-04';
 
 // Declarations
 
-var SnapVersion = '9.2.17';
+var SnapVersion = '9.2.18';
 
 var IDE_Morph;
 var ProjectDialogMorph;
@@ -1125,9 +1125,12 @@ IDE_Morph.prototype.createControlBar = function () {
 
     // let users manually enforce re-layout when changing orientation
     // on mobile devices
+    // Leaving it out, because it's most probably unneeded
+    /*
     this.controlBar.mouseClickLeft = function () {
         this.world().fillPage();
     };
+    */
 
     this.add(this.controlBar);
 
