@@ -7,6 +7,7 @@
 //   /v6.9/...      -> /v6/... (its old name on the server)
 //   /vNN/...       -> the current version on snap.berkeley.edu, when NN is
 //                     newer than anything kept here
+//   /v4.0/         -> /v4.0/snap.html (that release has no index.html)
 //   a missing .pdf -> the manual at docs.snap.berkeley.edu (the manual is
 //                     not kept for v8 and later). Only 404.html gets here
 //                     for a .pdf, so the PDFs that do exist are unaffected.
@@ -37,6 +38,8 @@
         target = '/v' + NEWEST + '/' + rest;
     } else if (ALIASES.hasOwnProperty(first)) {
         target = '/' + ALIASES[first] + '/' + rest;
+    } else if (first === 'v4.0' && !parts.slice(2).join('/')) {
+        target = '/v4.0/snap.html' + loc.search + loc.hash;
     } else if (/^v\d+$/.test(first) && Number(first.slice(1)) > NEWEST) {
         target = MAIN + '/snap/' + rest;
     }
