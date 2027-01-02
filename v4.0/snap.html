@@ -30,6 +30,17 @@
 				world.doOneCycle();
 			}
 		</script>
+		<script>
+			window.plausible = window.plausible || function () {
+				(plausible.q = plausible.q || []).push(arguments);
+			},
+			plausible.init = plausible.init || function (i) {
+				plausible.o = i || {};
+			};
+			plausible.init();
+		</script>
+		<!-- This is a locally managed, privacy aware instance just for Snap! -->
+		<script async src="https://plausible.snapblocks.app/js/pa-qH0REJLAkYeJM491D80h9.js"></script>
 	</head>
 	<body style="margin: 0;">
 		<canvas id="world" tabindex="1" style="position: absolute;" />
